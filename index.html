@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Explorer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>html { scroll-behavior: smooth; }</style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">SpaceExplorer</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#video">Video</a></li>
+            <li><a href="#facts">Facts</a></li>
+            <li><a href="#contact">Mission Logs</a></li>
+        </ul>
+        <button class="nav-btn" onclick="toggleNav()">☰</button>
+        <button class="dark-toggle" onclick="toggleDarkMode()">🌙</button>
+    </nav>
+
+    
+
+    <!-- Home Section -->
+    <section id="home">
+        <div class="home-content">
+            <h1>Welcome to the Universe</h1>
+            <p>Explore planets, stars, galaxies, and more!</p>
+            <button class="neon-btn" onclick="showAlert()">Start Exploring 🌌</button>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+        <h2 class="section-title">Interactive Space Gallery</h2>
+        <div class="gallery-container">
+            <div class="gallery-item" onclick="openModal('earthModal')">
+                <img src="earth.jpg" alt="Earth">
+                <span class="info">Earth: Our home planet 🌍</span>
+            </div>
+            <div class="gallery-item" onclick="openModal('marsModal')">
+                <img src="mars.jpg" alt="Mars">
+                <span class="info">Mars: The Red Planet 🔴</span>
+            </div>
+            <div class="gallery-item" onclick="openModal('galaxyModal')">
+                <img src="galaxy.jpg" alt="Galaxy">
+                <span class="info">Galaxy: Millions of stars ✨</span>
+            </div>
+            <div class="gallery-item" onclick="openModal('astroModal')">
+                <img src="astronaut.jpg" alt="Astronaut">
+                <span class="info">Astronaut: Exploring space 🚀</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Modals -->
+    <div id="earthModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('earthModal')">&times;</span>
+            <h3>Earth</h3>
+            <p>
+🌍 Earth is our amazing home, full of life and wonders! From the oceans 🌊 to the tallest mountains 🏔️, Earth is full of beauty. Forests and jungles are home to countless animals 🐒🦜. Our planet spins around the Sun ☀️, giving us day and night 🌙, and its atmosphere keeps us safe and alive. Earth has rivers, volcanoes 🌋, and amazing weather 🌈. It’s the only planet we know that supports life, so we must love and protect it for the future! 💚
+            </p>
+        </div>
+    </div>
+
+    <div id="marsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('marsModal')">&times;</span>
+            <h3>Mars</h3>
+            <p>:
+
+🔴 Mars, also called the Red Planet, is one of the most fascinating planets in our solar system 🌌. Its reddish color comes from iron-rich dust on its surface 🌋. Mars has massive volcanoes 🏔️, deep valleys 🕳️, and polar ice caps ❄️, making it look like a mysterious desert world. Scientists believe it might have once had water 💧, and maybe even tiny life 🐜 long ago! Humans dream of visiting Mars 🚀👩‍🚀 one day, turning science fiction into reality 🌟. Exploring Mars is like opening a cosmic adventure book 📖 in space!</p>
+            <video controls width="400">
+                <source src="856359-sd_640_360_30fps.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <div id="galaxyModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('galaxyModal')">&times;</span>
+            <h3>Galaxy</h3>
+            <p>✨ Galaxies are like cosmic cities in the vast universe 🌌, full of stars ⭐, planets 🪐, and mysterious black holes 🕳️. Our home, the Milky Way 🌟, is just one of billions of galaxies floating through space! Some galaxies are spiral 🌀, some are elliptical 🔵, and some are irregular 🌑, each with its own unique beauty. They are constantly moving, colliding, and creating new stars 🌠—a never-ending cosmic dance! Galaxies remind us how huge and mysterious the universe is, and how tiny yet special our little Earth 🌍 is in this cosmic ocean..</p>
+        </div>
+    </div>
+
+    <div id="astroModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('astroModal')">&times;</span>
+            <h3>Astronaut</h3>
+            <p>:
+
+🚀 Astronauts are real-life space explorers who travel beyond our Earth 🌍 to discover the mysteries of space 🌌. They float in zero gravity 🪂, see the Earth from above 🌎, and work with amazing technology 🛰️ to study stars ⭐, planets 🪐, and even black holes 🕳️! Becoming an astronaut takes courage 💪, intelligence 🧠, and lots of training 🏋️‍♀️, but the reward is out-of-this-world 🌟. They remind us that humans can dream big 🌈 and reach for the stars ✨.</p>
+        </div>
+    </div>
+
+    <!-- Video Section -->
+    <section id="video">
+        <h2 class="section-title">Mission Control Theater</h2>
+        <div class="video-carousel">
+            <div class="video-item">
+                <video width="250" controls>
+                    <source src="7615676-sd_640_360_30fps.mp4" type="video/mp4">
+                </video>
+                <button class="neon-btn" onclick="showFact('Rocket Launch')">Fun Fact</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facts Section -->
+    <section id="facts">
+        <h2 class="section-title">Cosmic Discoveries</h2>
+        <div class="facts-container">
+            <div class="fact-card">
+                <div class="front">Neutron Stars</div>
+                <div class="back">
+                    <p>They can spin 600 times per second!</p>
+                    <img src="netronstar.jpg" alt="Neutron Star">
+                </div>
+            </div>
+            <div class="fact-card">
+                <div class="front">Jupiter Moons</div>
+                <div class="back">
+                    <p>Jupiter has 79 known moons.</p>
+                    <img src="jupiter.jpg" alt="Neutron Star">
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title">Mission Logs</h2>
+        <form id="missionForm">
+            <input type="text" placeholder="Astronaut Name" required>
+            <textarea placeholder="Mission Log" required></textarea>
+            <button type="submit" class="neon-btn" onclick="sendRocket()">🚀 Send Log</button>
+        </form>
+        <div id="missionFeed"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        &copy; 2026 SpaceExplorer. All rights reserved.
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
